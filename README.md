@@ -18,6 +18,7 @@ tokopedia-resume-review/
 │   ├── GUIDELINE.md        — full rulebook (disclosure rules, structural conventions, process)
 │   └── TEMPLATE.md         — fill-in-the-blank resume skeleton + pre-finalization checklist
 └── scripts/
+    ├── convert_to_md.py         — converts an existing resume (.pdf or .docx) into a markdown working file
     ├── measure_resume_pages.py  — reports page count for a resume (md → docx → pdf, via pandoc/LibreOffice)
     ├── build_resume_docx.js     — converts resume markdown into a formatted .docx
     └── convert_to_pdf.py        — converts resume markdown or .docx into a PDF
@@ -35,6 +36,7 @@ The bundled scripts shell out to external tools — install these separately:
 
 | Script | Requires |
 |---|---|
+| `convert_to_md.py` | `pandoc` (for `.docx` input), `poppler-utils` (`pdftotext`, for `.pdf` input) |
 | `measure_resume_pages.py` | `pandoc`, `libreoffice`/`soffice`, `poppler-utils` (`pdfinfo`), Python package `python-docx` |
 | `build_resume_docx.js` | Node.js, npm package `docx` (`npm install docx`) |
 | `convert_to_pdf.py` | `libreoffice`/`soffice`; also Node + `docx` if converting directly from `.md` |

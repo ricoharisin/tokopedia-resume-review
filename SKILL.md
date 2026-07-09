@@ -20,6 +20,13 @@ Writing an external resume while working at Tokopedia/ByteDance has a few traps 
 
 1. **Understand where the person is.** Do they have an existing resume to review/edit, raw source material to draft from (e.g. an internal performance review export), or are they starting from nothing? Ask if unclear.
 
+   If their existing resume is a `.pdf` or `.docx` rather than markdown, convert it to a markdown working file first:
+   ```bash
+   python3 scripts/convert_to_md.py path/to/resume.docx path/to/resume.md
+   python3 scripts/convert_to_md.py path/to/resume.pdf path/to/resume.md
+   ```
+   `.docx` conversion (via pandoc) usually preserves structure reasonably well. `.pdf` conversion (via `pdftotext`) only extracts plain text — PDFs don't carry semantic structure, so treat the output as a first draft and manually restructure it against `TEMPLATE.md` (headers, bullets, bold date/location lines) before editing further. Requires `pandoc` and `poppler-utils` (`pdftotext`).
+
 2. **If starting from raw internal material**, sanitize it first per `GUIDELINE.md` §2 before drafting anything — strip colleague names/emails, internal doc links, codenames, and round every number. Propose what's usable before writing prose from it.
 
 3. **Draft or edit against the structure in `TEMPLATE.md`**, applying the conventions in `GUIDELINE.md` §3 proportionally to the person's actual seniority and track. A junior IC's resume doesn't need multi-role consolidation logic; a senior leader's probably does.
